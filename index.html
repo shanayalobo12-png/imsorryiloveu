@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I'm Sorry Nigu ❤️</title>
+<style>
+    body {
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(to bottom right, #ffd6e7, #ffe6f0);
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 { color: #ff4d88; }
+    .section {
+        background: white;
+        padding: 20px;
+        margin: 20px;
+        border-radius: 20px;
+    }
+
+    button {
+        background-color: #ff4d88;
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 15px;
+        margin: 10px;
+        cursor: pointer;
+    }
+
+    #cycle {
+        font-size: 40px;
+        position: relative;
+        left: 0px;
+    }
+
+    #shop {
+        position: relative;
+        left: 250px;
+        font-size: 40px;
+    }
+
+    .flower {
+        font-size: 30px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<h1>I'm Really Sorry Nigu ❤️</h1>
+
+<div class="section">
+<p>
+I’m really sorry for hurting you, especially about something I didn’t tell you about.  
+I never wanted to make you feel bad or distant from me.  
+You mean too much to me to lose over my mistake.  
+So I made this small website for you because I didn’t know how else to say sorry properly.  
+If you’re still a little upset, that’s okay… just play the games and come back to me after? 🥺  
+I love you. Always.
+</p>
+</div>
+
+<!-- LEVEL 1 -->
+<div class="section">
+<h2>Level 1: Cycle to the Bouquet Shop 🚲</h2>
+<p>Help the cycle reach the flower shop!</p>
+<div id="cycle">🚲</div>
+<div id="shop">🏪🌸</div>
+<br>
+<button onclick="moveCycle()">➡️ Pedal</button>
+<p id="level1msg"></p>
+</div>
+
+<!-- LEVEL 2 -->
+<div class="section">
+<h2>Level 2: Make a Bouquet 💐</h2>
+<p>Pick flowers to make a bouquet for me</p>
+<span class="flower" onclick="addFlower('🌹')">🌹</span>
+<span class="flower" onclick="addFlower('🌸')">🌸</span>
+<span class="flower" onclick="addFlower('🌻')">🌻</span>
+<span class="flower" onclick="addFlower('🌷')">🌷</span>
+<p>Your Bouquet:</p>
+<p id="bouquet"></p>
+</div>
+
+<!-- LEVEL 3 -->
+<div class="section">
+<h2>Level 3: Catch the Hearts ❤️</h2>
+<p>Score 5 to win</p>
+<button onclick="catchHeart()">Catch ❤️</button>
+<p>Score: <span id="score">0</span></p>
+<p id="level3msg"></p>
+</div>
+
+<!-- LOVE QUIZ -->
+<div class="section">
+<h2>Love Quiz 💌</h2>
+<p>Who loves you the most?</p>
+<button onclick="quiz1()">Me</button>
+<button onclick="quiz1()">Also Me</button>
+
+<p>Who is the cutest?</p>
+<button onclick="quiz2()">You</button>
+<button onclick="quiz2()">Me</button>
+
+<p id="quizmsg"></p>
+</div>
+
+<!-- SPOTIFY -->
+<div class="section">
+<h2>One Last Thing 🎧</h2>
+<p>I made you a playlist. Please listen till the end.</p>
+<a href="https://open.spotify.com/playlist/4XmhT3mgQLoDp0B0j9fPnP?si=a4HzPzkUStGZROSUSOaSOw&pt=6b99bf5f4c4cb0da8a07a0f045dbc989&pi=fAVzTYCnQpCU4" target="_blank">
+<button>Open Playlist ❤️</button>
+</a>
+</div>
+
+<script>
+let position = 0;
+function moveCycle() {
+    position += 25;
+    document.getElementById("cycle").style.left = position + "px";
+    if(position >= 250){
+        document.getElementById("level1msg").innerHTML = "You reached the shop! You get flowers for me 🌸";
+    }
+}
+
+function addFlower(flower) {
+    document.getElementById("bouquet").innerHTML += flower;
+}
+
+let score = 0;
+function catchHeart() {
+    score++;
+    document.getElementById("score").innerText = score;
+    if(score == 5){
+        document.getElementById("level3msg").innerHTML = "You won! Your prize: 1 Kiss Coupon 💋";
+    }
+}
+
+function quiz1(){
+    document.getElementById("quizmsg").innerHTML = "Correct answer 😌";
+}
+
+function quiz2(){
+    document.getElementById("quizmsg").innerHTML = "Wrong. It's you. Always you. ❤️";
+}
+</script>
+
+</body>
+</html>
